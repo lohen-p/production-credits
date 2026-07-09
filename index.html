@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lohen Parchment — Production Credits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14120F;
+    --surface: #1E1B17;
+    --ivory: #F2EEE4;
+    --stone: #A89F8C;
+    --gold: #C9A227;
+    --hairline: #3A352C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: 'Spectral', serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* subtle film-grain texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* TITLE CARD */
+  .titlecard {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .titlecard .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.1s forwards;
+  }
+
+  .titlecard h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 9vw, 88px);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--ivory);
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out 0.3s forwards;
+  }
+
+  .titlecard .role {
+    margin-top: 22px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out 0.5s forwards;
+  }
+
+  .titlecard .role span {
+    color: var(--gold);
+  }
+
+  .titlecard .rule {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin-top: 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out 0.7s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section.reel {
+    padding-top: 64px;
+  }
+
+  .reel-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .reel-header .slate {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--hairline);
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .reel-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.03em;
+    color: var(--ivory);
+    font-weight: 400;
+  }
+
+  .credit-line {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 18px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .credit-line:last-child { border-bottom: none; }
+
+  .credit-line .cred-role {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  .credit-line .cred-title {
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ivory);
+  }
+
+  .credit-line .cred-title .detail {
+    display: block;
+    font-style: normal;
+    font-size: 13px;
+    color: var(--stone);
+    margin-top: 3px;
+  }
+
+  .credit-line .cred-year {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 28px;
+    border-top: 1px solid var(--hairline);
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  footer .fin {
+    margin-top: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+  }
+
+  @media (max-width: 520px) {
+    .credit-line {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .credit-line .cred-year { order: -1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .titlecard .eyebrow, .titlecard h1, .titlecard .role, .titlecard .rule {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="titlecard">
+    <div class="eyebrow">Production Credits</div>
+    <h1>Lohen Parchment</h1>
+    <div class="role">Producer <span>·</span> Writer <span>·</span> Storyteller</div>
+    <div class="rule"></div>
+  </div>
+
+  <section class="reel">
+    <div class="reel-header">
+      <span class="slate">Reel 01</span>
+      <h2>Producer</h2>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Producer</span>
+      <span class="cred-title">Out of Sync<span class="detail">Northwestern Sitcom Pilot Grant</span></span>
+      <span class="cred-year">2015</span>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Lead Producer</span>
+      <span class="cred-title">Thanksgiving Guest<span class="detail">Northwestern Directing for the Screen Module</span></span>
+      <span class="cred-year">Spring 2016</span>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Assoc. Producer</span>
+      <span class="cred-title">Wishes<span class="detail">Music video, Niteskool Productions, Northwestern</span></span>
+      <span class="cred-year">2015</span>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Assoc. Producer</span>
+      <span class="cred-title">Solace<span class="detail">Studio 22 Productions, Northwestern</span></span>
+      <span class="cred-year">2015</span>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Assoc. Producer</span>
+      <span class="cred-title">A Night at the Table</span>
+      <span class="cred-year">2019</span>
+    </div>
+
+  </section>
+
+  <section class="reel">
+    <div class="reel-header">
+      <span class="slate">Reel 02</span>
+      <h2>HBO — Production</h2>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Production Asst.</span>
+      <span class="cred-title">Succession<span class="detail">Marketing / promotional shoot</span></span>
+      <span class="cred-year">Spring 2019</span>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Production Asst.</span>
+      <span class="cred-title">Betty<span class="detail">Marketing / promotional shoot</span></span>
+      <span class="cred-year">Summer 2019</span>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Production Asst.</span>
+      <span class="cred-title">Show Me a Hero<span class="detail">Series premiere</span></span>
+      <span class="cred-year">Summer 2015</span>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Production Asst.</span>
+      <span class="cred-title">VINYL: Inside the Episode</span>
+      <span class="cred-year">Summer 2015</span>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Production Asst.</span>
+      <span class="cred-title">Boardwalk Empire</span>
+      <span class="cred-year">Summer 2014</span>
+    </div>
+  </section>
+
+  <section class="reel">
+    <div class="reel-header">
+      <span class="slate">Reel 03</span>
+      <h2>Additional Crew</h2>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Script Supv.</span>
+      <span class="cred-title">Thicker Than Water<span class="detail">Studio 22 Productions, Northwestern</span></span>
+      <span class="cred-year">2013</span>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Prod. Design</span>
+      <span class="cred-title">Fusion<span class="detail">Music video, Niteskool Productions, Northwestern</span></span>
+      <span class="cred-year">2014</span>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Prod. Design</span>
+      <span class="cred-title">The House That Wren Built<span class="detail">Studio 22 Productions, Northwestern</span></span>
+      <span class="cred-year">2013</span>
+    </div>
+  </section>
+
+  <section class="reel">
+    <div class="reel-header">
+      <span class="slate">Reel 04</span>
+      <h2>Documentary &amp; Sound</h2>
+    </div>
+
+    <div class="credit-line">
+      <span class="cred-role">Sound Recordist</span>
+      <span class="cred-title">The Writing on the Wall<span class="detail">Student documentary</span></span>
+      <span class="cred-year">&nbsp;</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>Northwestern University · Radio / TV / Film</p>
+    <div class="fin">FIN</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
